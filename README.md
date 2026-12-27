@@ -34,3 +34,5 @@ Flipkart_Data_Analytics/
    python Python/data_analysis.py
    ```
 3. Store SQL queries in `SQL/`, dashboard files in `PowerBI/`, and exported insights in `Reports/`.
+
+# Flipkart-E-Commerce-Product-Pricing-Analytics-project
