@@ -26,6 +26,7 @@
 
 <!-- Quick Navigation Strip -->
 <div align="center">
+  <a href="https://flipkrtanalysisdashboardpranavk.netlify.app/"><img src="https://img.shields.io/badge/Live_Demo-00C7B7?style=flat-square&logo=netlify&logoColor=white" alt="Live Demo" /></a>
   <a href="#-key-metrics-snapshot"><img src="https://img.shields.io/badge/KPIs-FB641B?style=flat-square" alt="KPIs" /></a>
   <a href="#-executive-dashboard-preview"><img src="https://img.shields.io/badge/Dashboard-2874F0?style=flat-square" alt="Dashboard" /></a>
   <a href="#-architecture--pipeline"><img src="https://img.shields.io/badge/Pipeline-172337?style=flat-square" alt="Pipeline" /></a>
@@ -64,6 +65,16 @@
 
 Beyond Power BI, this repository includes a **Flipkart-themed interactive web dashboard** built with **React + Vite + Tailwind CSS + Recharts + Lucide Icons**:
 
+<div align="center">
+  <a href="https://flipkrtanalysisdashboardpranavk.netlify.app/">
+    <img src="https://img.shields.io/badge/🚀_Launch_Live_Web_Dashboard-00C7B7?style=for-the-badge&logo=netlify&logoColor=white" alt="Launch Live Web Dashboard" />
+  </a>
+  <br/>
+  <sub><b>Live URL:</b> <a href="https://flipkrtanalysisdashboardpranavk.netlify.app/">https://flipkrtanalysisdashboardpranavk.netlify.app/</a></sub>
+</div>
+
+<br/>
+
 - 🔵 **Flipkart Navbar** with live search across product names, brands & categories
 - 🎛️ **Cross-Filtering Charts** — click any category bar to dynamically filter KPIs and products
 - 📊 **Top Brands by Discount (%)** interactive column chart with custom tooltips
@@ -80,157 +91,3 @@ flowchart LR
     B --> C["🗄️ MySQL<br/>flipkart_analytics"]
     C --> D["📊 Power BI<br/>Executive Report"]
     B --> E["⚛️ React + Vite<br/>Web Dashboard"]
-```
-
-| Stage | Tooling | Highlights |
-| :---: | :--- | :--- |
-| **1. Data Prep & EDA** | `Python`, `Pandas`, `NumPy` | Removed null prices, parsed `primary_category` from category trees, engineered `discount_amount` & `discount_percent`. |
-| **2. Database & SQL** | `MySQL`, `SQLAlchemy`, `PyMySQL` | Uploaded cleaned dataset into `flipkart_analytics.products` via `upload_to_mysql.py` and ran analytical SQL queries. |
-| **3. BI Reporting** | `Power BI Desktop` | Designed 4 KPI cards, Top 10 Categories & Brands visuals, searchable product details table, and interactive category slicer. |
-| **4. Web App** | `React`, `Vite`, `Tailwind`, `Recharts` | Built a responsive, browser-based analytics dashboard for instant exploration without Power BI Desktop. |
-
----
-
-## 🏆 Top Categories & Discount Leaders
-
-<table>
-  <tr>
-    <td width="50%" valign="top">
-      <h3 align="center">📦 Top 10 Categories (by Volume)</h3>
-      <ol>
-        <li><b>Clothing</b> <i>(highest listing volume)</i></li>
-        <li><b>Jewellery</b></li>
-        <li><b>Footwear</b></li>
-        <li><b>Automotive</b></li>
-        <li><b>Home Decor & Festive Needs</b></li>
-        <li><b>Beauty and Personal Care</b></li>
-        <li><b>Home Furnishing</b></li>
-        <li><b>Watches</b></li>
-        <li><b>Mobiles & Accessories</b></li>
-        <li><b>Computers</b></li>
-      </ol>
-    </td>
-    <td width="50%" valign="top">
-      <h3 align="center">🔥 Top Brands (by Avg. Discount %)</h3>
-      <ol>
-        <li><b>Bling</b></li>
-        <li><b>Instella</b></li>
-        <li><b>Bond Beatz</b></li>
-        <li><b>KazamaKraft</b></li>
-        <li><b>CUBA</b></li>
-        <li><b>SDZ</b></li>
-        <li><b>Kaizer Jewelry</b></li>
-        <li><b>Fash Blush</b></li>
-        <li><b>FashBlush</b></li>
-        <li><b>Remix</b></li>
-      </ol>
-    </td>
-  </tr>
-</table>
-
----
-
-## 🗄️ SQL Analytics Queries
-
-Located in [`SQL/flipkart_queries.sql`](SQL/flipkart_queries.sql) targeting database `flipkart_analytics`, table `products`:
-
-1. **Overall Pricing & Discount Summary** — total products, average retail/discounted price, discount amount & discount %
-2. **Top 10 Categories by Product Count** — volume distribution across `primary_category`
-3. **Top 10 Brands with Most Products** — excluding `Unknown` brand entries
-4. **Top 10 Brands with Highest Avg. Discount %** — filtered to brands with at least 10 products
-5. **Top 10 Most Expensive Products** — ranked by `retail_price`
-
----
-
-## 📂 Repository Structure
-
-```text
-Flipkart_Data_Analytics/
-├── Dataset/
-│   ├── flipkart_com-ecommerce_sample.csv   # Raw dataset
-│   └── flipkart_cleaned.csv                # Cleaned dataset
-├── Python/
-│   ├── data_analysis.py                    # Exploratory data analysis
-│   ├── data_cleaning.py                    # Cleaning & feature engineering
-│   └── upload_to_mysql.py                  # MySQL loader script
-├── SQL/
-│   └── flipkart_queries.sql                # 5 core business analysis queries
-├── PowerBI/
-│   ├── Flipkart_Dashboard.pbix             # Interactive Power BI report
-│   └── dashboard_screenshot.png            # Dashboard preview image
-├── dashboard-web/                          # Vite + React interactive dashboard
-│   ├── src/
-│   │   ├── App.jsx
-│   │   ├── FlipkartAnalyticsDashboard.jsx
-│   │   ├── index.css
-│   │   └── main.jsx
-│   ├── index.html
-│   ├── package.json
-│   └── vite.config.js
-├── Reports/                                # Exported reports & visuals
-└── README.md
-```
-
----
-
-## 🚀 Quick Start
-
-<details>
-<summary><b>🐍 1. Run Python Analysis & Cleaning</b></summary>
-
-```powershell
-cd Flipkart_Data_Analytics/Python
-py data_analysis.py
-py data_cleaning.py
-```
-
-</details>
-
-<details>
-<summary><b>🗄️ 2. Load Data into MySQL & Run Queries</b></summary>
-
-```powershell
-# Update your local MySQL credentials before running
-cd Flipkart_Data_Analytics/Python
-py upload_to_mysql.py
-```
-
-Then execute [`SQL/flipkart_queries.sql`](SQL/flipkart_queries.sql) inside MySQL Workbench or the MySQL CLI.
-
-</details>
-
-<details open>
-<summary><b>🌐 3. Launch the Interactive React Web Dashboard</b></summary>
-
-```powershell
-cd Flipkart_Data_Analytics/dashboard-web
-npm install
-npm run dev
-```
-
-Open the local URL printed by Vite (typically `http://localhost:5173`).
-
-</details>
-
----
-
-## ⭐ Support & Repository
-
-<div align="center">
-  <a href="https://github.com/pranav91599/Flipkart-E-Commerce-Product-Pricing-Analytics-project">
-    <img src="https://img.shields.io/github/stars/pranav91599/Flipkart-E-Commerce-Product-Pricing-Analytics-project?style=for-the-badge&color=FFE500&labelColor=2874F0" alt="GitHub Stars" />
-  </a>
-  <a href="https://github.com/pranav91599/Flipkart-E-Commerce-Product-Pricing-Analytics-project/network/members">
-    <img src="https://img.shields.io/github/forks/pranav91599/Flipkart-E-Commerce-Product-Pricing-Analytics-project?style=for-the-badge&color=FB641B&labelColor=172337" alt="GitHub Forks" />
-  </a>
-  <a href="https://github.com/pranav91599">
-    <img src="https://img.shields.io/badge/Author-pranav91599-2874F0?style=for-the-badge&logo=github&logoColor=FFE500" alt="Author" />
-  </a>
-  <br/><br/>
-  <sub>If you found this project helpful, consider giving it a ⭐ on GitHub!</sub>
-</div>
-
-<!-- Animated Waving Footer -->
-<div align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:172337,50:1a5ad1,100:2874F0&height=110&section=footer&animation=fadeIn" width="100%" alt="Footer Wave" />
-</div>
